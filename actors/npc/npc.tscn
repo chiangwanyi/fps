@@ -1,8 +1,8 @@
 [gd_scene load_steps=9 format=3]
 
-[ext_resource type="Script" path="res://scenes/npc.gd" id="1_script"]
-[ext_resource type="PackedScene" path="res://models/npc/T-Pose.fbx" id="2_model"]
-[ext_resource type="Animation" path="res://models/npc/walk.res" id="3_walk"]
+[ext_resource type="Script" path="res://actors/npc/npc.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://actors/npc/t_pose.fbx" id="2_model"]
+[ext_resource type="Animation" path="res://actors/npc/walk.res" id="3_walk"]
 [ext_resource type="ShaderMaterial" path="res://materials/npc_body.tres" id="4_body"]
 [ext_resource type="ShaderMaterial" path="res://materials/npc_joints.tres" id="5_joints"]
 

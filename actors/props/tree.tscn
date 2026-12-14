@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3]
 
-[ext_resource type="PackedScene" path="res://models/tree.glb" id="1_model"]
+[ext_resource type="PackedScene" path="res://actors/props/tree.glb" id="1_model"]
 [ext_resource type="ShaderMaterial" path="res://materials/toon_trunk.tres" id="2_trunk"]
 [ext_resource type="ShaderMaterial" path="res://materials/toon_foliage.tres" id="3_foliage"]
 

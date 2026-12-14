@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://mbue78o3ncvw"
-path="res://.godot/imported/Walking.fbx-3ac8df1bb0d193b9bd0cde0f9574f01f.scn"
+uid="uid://iih3jjq6vy0v"
+path="res://.godot/imported/t_pose.fbx-3717401f8efffab7009c22168476aebf.scn"
 
 [deps]
 
-source_file="res://models/npc/Walking.fbx"
-dest_files=["res://.godot/imported/Walking.fbx-3ac8df1bb0d193b9bd0cde0f9574f01f.scn"]
+source_file="res://actors/npc/t_pose.fbx"
+dest_files=["res://.godot/imported/t_pose.fbx-3717401f8efffab7009c22168476aebf.scn"]
 
 [params]
 

@@ -1,6 +1,6 @@
 extends Node3D
-# 关卡组装已经全部落在 main.tscn 里，这里只管把玩家和 HUD 连起来。
-# 场景实体不再由代码生成，改布局直接在编辑器里拖。
+# 入口场景（装配层）：只管把「关卡 + 玩家 + HUD」装到一起，再把 HUD 接到玩家信号上。
+# 关卡内容在 world/level_01.tscn 里编辑，不要往这里塞箱子、树、NPC。
 
 @onready var player: CharacterBody3D = $Player
 @onready var hud: CanvasLayer = $HUD

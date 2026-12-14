@@ -1,7 +1,7 @@
 [gd_resource type="ShaderMaterial" format=3 uid="uid://bifw3hmm0fmcg"]
 
-[ext_resource type="Shader" uid="uid://blnnp0mw3ugag" path="res://toon.gdshader" id="1_toon"]
-[ext_resource type="Shader" uid="uid://k7tasdi5itqc" path="res://outline.gdshader" id="2_outline"]
+[ext_resource type="Shader" uid="uid://blnnp0mw3ugag" path="res://shaders/toon.gdshader" id="1_toon"]
+[ext_resource type="Shader" uid="uid://k7tasdi5itqc" path="res://shaders/outline.gdshader" id="2_outline"]
 
 [sub_resource type="ShaderMaterial" id="outline"]
 render_priority = 0

@@ -3,8 +3,8 @@ extends SceneTree
 # 供 npc.tscn 静态引用（运行时就不用再依赖 Walking.fbx 的 AnimationPlayer）。
 # 跑法：godot --headless --path . -s tools_extract_walk.gd
 
-const SRC := "res://models/npc/Walking.fbx"
-const DST := "res://models/npc/walk.res"
+const SRC := "res://actors/npc/walking.fbx"
+const DST := "res://actors/npc/walk.res"
 
 
 func _init() -> void:

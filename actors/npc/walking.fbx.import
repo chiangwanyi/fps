@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://iih3jjq6vy0v"
-path="res://.godot/imported/T-Pose.fbx-6aaf62539b2a3c71d2e28206b9db8f9c.scn"
+uid="uid://mbue78o3ncvw"
+path="res://.godot/imported/walking.fbx-91fb567c902e668d45108eef49648405.scn"
 
 [deps]
 
-source_file="res://models/npc/T-Pose.fbx"
-dest_files=["res://.godot/imported/T-Pose.fbx-6aaf62539b2a3c71d2e28206b9db8f9c.scn"]
+source_file="res://actors/npc/walking.fbx"
+dest_files=["res://.godot/imported/walking.fbx-91fb567c902e668d45108eef49648405.scn"]
 
 [params]
 

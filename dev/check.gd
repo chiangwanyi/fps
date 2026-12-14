@@ -2,7 +2,7 @@ extends Node
 # 自检：加载 main.tscn -> 点数 -> 落地站稳 -> NPC 走路动画真的在动 + 确实位移 -> 瞄准木箱开一枪
 # 结构改成场景化后，这里走的是 main.tscn 的真实节点树，不再是代码生成的节点。
 
-const CRATE := preload("res://scenes/crate.tscn")
+const CRATE := preload("res://actors/props/crate.tscn")
 
 
 func _ready() -> void:

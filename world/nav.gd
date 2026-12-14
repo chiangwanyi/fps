@@ -3,7 +3,9 @@ extends NavigationRegion3D
 # 关卡就在 main.tscn 里随手改（加掩体、挪箱子），静态烘焙文件一定会过期，
 # 过期后 NPC 会对着空气绕路，而且不报任何错，最难查。
 
-@export var source_root: NodePath = ^"../Level"
+# 默认取父节点：Navigation 和关卡几何体同挂在一个关卡根下，父节点就是全部几何。
+# 换关卡场景不用改这里，只要保证 Navigation 是几何容器的兄弟。
+@export var source_root: NodePath = ^".."
 
 
 func _ready() -> void:

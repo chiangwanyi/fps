@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://dtl3idrdw1gb2"
-path="res://.godot/imported/tree.glb-dbddb30e49b01232e92ba32e8f4d23dd.scn"
+path="res://.godot/imported/tree.glb-fbf45b831e3a0db4a5a82d393c47554c.scn"
 
 [deps]
 
-source_file="res://models/tree.glb"
-dest_files=["res://.godot/imported/tree.glb-dbddb30e49b01232e92ba32e8f4d23dd.scn"]
+source_file="res://actors/props/tree.glb"
+dest_files=["res://.godot/imported/tree.glb-fbf45b831e3a0db4a5a82d393c47554c.scn"]
 
 [params]
 
