@@ -1,6 +1,9 @@
 """火柴人：纯 Blender 脚本生成，不手捏。
-用法: blender.exe -b -P art/stickman.py
-产出: models/stickman.glb (脚底在原点) + art/stickman.blend
+用法: blender.exe -b -P art_src/stickman.py
+产出: art_src/stickman.glb (脚底在原点) + art_src/stickman.blend
+
+注意：这个模型已被 Mixamo 骨骼 NPC（actors/npc/）取代，运行时不再引用。
+脚本留着是为了记录生成管线；产出也放在 art_src/（.gdignore），不污染 res:// 导入队列。
 """
 import bpy
 import os
@@ -58,7 +61,7 @@ def build():
 bpy.ops.wm.read_factory_settings(use_empty=True)
 build()
 
-os.makedirs(os.path.join(ROOT, "models"), exist_ok=True)
-bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, "models", "stickman.glb"), export_format='GLB')
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "art", "stickman.blend"))
-print("DONE glb:", os.path.join(ROOT, "models", "stickman.glb"))
+os.makedirs(os.path.join(ROOT, "art_src"), exist_ok=True)
+bpy.ops.export_scene.gltf(filepath=os.path.join(ROOT, "art_src", "stickman.glb"), export_format='GLB')
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "art_src", "stickman.blend"))
+print("DONE glb:", os.path.join(ROOT, "art_src", "stickman.glb"))

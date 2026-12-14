@@ -1,8 +1,8 @@
 """低多边形树：纯 Blender 脚本生成，不手捏。
-用法: blender.exe -b -P art/tree.py
-产出: models/tree.glb (树根在原点) + art/tree.blend
+用法: blender.exe -b -P art_src/tree.py
+产出: actors/props/tree.glb (树根在原点) + art_src/tree.blend
 
-结构约定（Godot 侧靠它挂材质，改了要同步 scenes/tree.tscn）:
+结构约定（Godot 侧靠它挂材质，改了要同步 actors/props/tree.tscn）:
   material slot 0 = Bark  (树干+枝)
   material slot 1 = Leaves (树冠)
 
@@ -230,15 +230,16 @@ def build():
 bpy.ops.wm.read_factory_settings(use_empty=True)
 tree = build()
 
-os.makedirs(os.path.join(ROOT, "models"), exist_ok=True)
-glb = os.path.join(ROOT, "models", "tree.glb")
+OUT_DIR = os.path.join(ROOT, "actors", "props")
+os.makedirs(OUT_DIR, exist_ok=True)
+glb = os.path.join(OUT_DIR, "tree.glb")
 try:
     bpy.ops.export_scene.gltf(filepath=glb, export_format='GLB',
                               export_vertex_color='ACTIVE')
 except TypeError:
     # 老版本没有 export_vertex_color
     bpy.ops.export_scene.gltf(filepath=glb, export_format='GLB')
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "art", "tree.blend"))
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "art_src", "tree.blend"))
 
 for i, m in enumerate(tree.data.materials):
     zs = [tree.data.vertices[v].co.z
