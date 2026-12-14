@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/player.gd" id="1_script"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+resource_local_to_scene = true
+radius = 0.4
+height = 1.8
+
+[node name="Player" type="CharacterBody3D"]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("shape")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(0, 0.6, 0)
+fov = 80.0

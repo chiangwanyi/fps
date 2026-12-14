@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://cggd6b4ro0i3x"]
+
+[ext_resource type="Shader" uid="uid://blnnp0mw3ugag" path="res://toon.gdshader" id="1_toon"]
+[ext_resource type="Shader" uid="uid://k7tasdi5itqc" path="res://outline.gdshader" id="2_outline"]
+
+[sub_resource type="ShaderMaterial" id="outline"]
+render_priority = 0
+shader = ExtResource("2_outline")
+shader_parameter/color = Color(0.03, 0.03, 0.06, 1)
+shader_parameter/width = 0.025
+shader_parameter/smooth_push = true
+
+[resource]
+render_priority = 0
+next_pass = SubResource("outline")
+shader = ExtResource("1_toon")
+shader_parameter/albedo = Color(0.46, 0.33, 0.22, 1)
+shader_parameter/shadow_tint = Color(0.45, 0.48, 0.78, 1)
+shader_parameter/shadow_level = 0.3

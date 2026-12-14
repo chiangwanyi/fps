@@ -1,0 +1,23 @@
+# Godot 4 引擎缓存与导入产物
+.godot/
+/android/
+.import/
+*.translation
+
+# 导出配置（含本地路径/密钥，按需保留）
+export_presets.cfg
+export.cfg
+
+# 工具/编辑器本地数据
+.workbuddy/
+.vscode/
+.idea/
+
+# 系统与临时文件
+.DS_Store
+Thumbs.db
+*.tmp
+mono_crash.*.json
+
+# Blender 备份文件
+*.blend1

@@ -1,0 +1,137 @@
+[gd_scene format=3 uid="uid://bgkk5yfupem5g"]
+
+[ext_resource type="Script" uid="uid://1tqjcc3r0f18" path="res://main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/box.tscn" id="2_box"]
+[ext_resource type="PackedScene" path="res://scenes/crate.tscn" id="3_crate"]
+[ext_resource type="PackedScene" path="res://scenes/tree.tscn" id="4_tree"]
+[ext_resource type="PackedScene" path="res://scenes/stickman.tscn" id="5_stickman"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="6_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="7_hud"]
+[ext_resource type="Material" uid="uid://d2f555r5j47f4" path="res://materials/toon_grass.tres" id="8_grass"]
+[ext_resource type="Material" uid="uid://bifw3hmm0fmcg" path="res://materials/toon_stone.tres" id="9_stone"]
+
+[sub_resource type="ProceduralSkyMaterial" id="sky_mat"]
+sky_top_color = Color(0.34, 0.57, 0.88, 1)
+sky_horizon_color = Color(0.8, 0.89, 0.97, 1)
+ground_bottom_color = Color(0.3, 0.42, 0.35, 1)
+ground_horizon_color = Color(0.72, 0.82, 0.92, 1)
+
+[sub_resource type="Sky" id="sky"]
+sky_material = SubResource("sky_mat")
+
+[sub_resource type="Environment" id="env"]
+background_mode = 2
+sky = SubResource("sky")
+ambient_light_source = 3
+ambient_light_energy = 0.0
+reflected_light_source = 2
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.76, 0.85, 0.95, 1)
+fog_density = 0.004
+adjustment_enabled = true
+adjustment_contrast = 1.08
+adjustment_saturation = 1.3
+
+[node name="Main" type="Node3D" unique_id=628487299]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1908891590]
+environment = SubResource("env")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1535906059]
+transform = Transform3D(0.7880102, 0.48514834, -0.37903956, 0, 0.6156616, 0.78801066, 0.61566216, -0.6209604, 0.48514763, 0, 0, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+shadow_enabled = true
+shadow_bias = 0.1
+shadow_normal_bias = 4.0
+shadow_blur = 0.5
+directional_shadow_mode = 0
+directional_shadow_max_distance = 40.0
+directional_shadow_fade_start = 1.0
+
+[node name="Level" type="Node3D" parent="." unique_id=1642588687]
+
+[node name="Ground" parent="Level" unique_id=1970049815 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+size = Vector3(40, 1, 40)
+material = ExtResource("8_grass")
+
+[node name="WallNorth" parent="Level" unique_id=488027898 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, -20)
+size = Vector3(40, 4, 1)
+material = ExtResource("9_stone")
+
+[node name="WallSouth" parent="Level" unique_id=1433347800 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 20)
+size = Vector3(40, 4, 1)
+material = ExtResource("9_stone")
+
+[node name="WallWest" parent="Level" unique_id=2025259588 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 2, 0)
+size = Vector3(1, 4, 40)
+material = ExtResource("9_stone")
+
+[node name="WallEast" parent="Level" unique_id=1815044315 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 2, 0)
+size = Vector3(1, 4, 40)
+material = ExtResource("9_stone")
+
+[node name="CoverA" parent="Level" unique_id=27401666 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1, -6)
+size = Vector3(3, 2, 3)
+material = ExtResource("9_stone")
+
+[node name="CoverB" parent="Level" unique_id=2045050793 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 0.75, 4)
+size = Vector3(2, 1.5, 5)
+material = ExtResource("9_stone")
+
+[node name="CoverC" parent="Level" unique_id=1713578551 instance=ExtResource("2_box")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12)
+size = Vector3(8, 3, 1)
+material = ExtResource("9_stone")
+
+[node name="Crate1" parent="Level" unique_id=1296785936 instance=ExtResource("3_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 1, -3)
+
+[node name="Crate2" parent="Level" unique_id=330274136 instance=ExtResource("3_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 1, -3)
+
+[node name="Crate3" parent="Level" unique_id=464090403 instance=ExtResource("3_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 1, -3)
+
+[node name="Crate4" parent="Level" unique_id=2052245726 instance=ExtResource("3_crate")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -3)
+
+[node name="Tree1" parent="Level" unique_id=461442636 instance=ExtResource("4_tree")]
+transform = Transform3D(0.9130889, 0, 0.40776044, 0, 1, 0, -0.40776044, 0, 0.9130889, -12, 0, -8)
+
+[node name="Tree2" parent="Level" unique_id=356393744 instance=ExtResource("4_tree")]
+transform = Transform3D(-0.15853202, 0, 0.98735386, 0, 1, 0, -0.98735386, 0, -0.15853202, 9.952329, 0, -7.7915998)
+
+[node name="Tree3" parent="Level" unique_id=416544763 instance=ExtResource("4_tree")]
+transform = Transform3D(-0.9958083, 0, 0.09146469, 0, 1, 0, -0.09146469, 0, -0.9958083, -15, 0, 10)
+
+[node name="Tree4" parent="Level" unique_id=1149961803 instance=ExtResource("4_tree")]
+transform = Transform3D(-0.2978018, 0, -0.95462775, 0, 1, 0, 0.95462775, 0, -0.2978018, 14, 0, 6)
+
+[node name="Tree5" parent="Level" unique_id=342235582 instance=ExtResource("4_tree")]
+transform = Transform3D(0.5034705, 0, -0.8640124, 0, 1, 0, 0.8640124, 0, 0.5034705, -6, 0, -17)
+
+[node name="Tree6" parent="Level" unique_id=1669886462 instance=ExtResource("4_tree")]
+transform = Transform3D(-0.6736996, 0, 0.7390053, 0, 1, 0, -0.7390053, 0, -0.6736996, 9, 0, 14)
+
+[node name="Stickman1" parent="Level" unique_id=110635294 instance=ExtResource("5_stickman")]
+transform = Transform3D(0.87758255, 0, 0.47942555, 0, 1, 0, -0.47942555, 0, 0.87758255, 2, 0.9, -7)
+
+[node name="Stickman2" parent="Level" unique_id=1108670202 instance=ExtResource("5_stickman")]
+transform = Transform3D(0.921061, 0, -0.38941833, 0, 1, 0, 0.38941833, 0, 0.921061, -5, 0.9, -9)
+
+[node name="Stickman3" parent="Level" unique_id=511251471 instance=ExtResource("5_stickman")]
+transform = Transform3D(0.26749888, 0, 0.9635582, 0, 1, 0, -0.9635582, 0, 0.26749888, 9, 0.9, 3)
+
+[node name="Player" parent="." unique_id=977923120 instance=ExtResource("6_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 8)
+
+[node name="HUD" parent="." unique_id=514841015 instance=ExtResource("7_hud")]
