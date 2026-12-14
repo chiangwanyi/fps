@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cwh7ro2co2m8t"
-path="res://.godot/imported/stickman.glb-87205b486df9568dd1252dfad91897e1.scn"
+uid="uid://iih3jjq6vy0v"
+path="res://.godot/imported/T-Pose.fbx-6aaf62539b2a3c71d2e28206b9db8f9c.scn"
 
 [deps]
 
-source_file="res://models/stickman.glb"
-dest_files=["res://.godot/imported/stickman.glb-87205b486df9568dd1252dfad91897e1.scn"]
+source_file="res://models/npc/T-Pose.fbx"
+dest_files=["res://.godot/imported/T-Pose.fbx-6aaf62539b2a3c71d2e28206b9db8f9c.scn"]
 
 [params]
 
@@ -32,7 +32,7 @@ meshes/force_disable_compression=false
 skins/use_named_skins=true
 animation/import=true
 animation/fps=30
-animation/trimming=false
+animation/trimming=true
 animation/remove_immutable_tracks=true
 animation/import_rest_as_RESET=false
 import_script/path=""
@@ -40,6 +40,7 @@ materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
 _subresources={}
-gltf/naming_version=2
-gltf/embedded_image_handling=1
-gltf/texture_map_mode=1
+fbx/importer=0
+fbx/allow_geometry_helper_nodes=false
+fbx/embedded_image_handling=1
+fbx/naming_version=2

@@ -9,4 +9,4 @@ func _ready() -> void:
 
 
 func set_hits(n: int) -> void:
-	info.text = "WASD 移动 · 空格 跳 · 左键 射击 · Esc 释放鼠标\n击中木箱: %d" % n
+	info.text = "WASD 移动 · 空格 跳 · 左键 射击 · Esc 释放鼠标\n命中: %d" % n

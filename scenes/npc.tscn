@@ -1,0 +1,46 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/npc.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://models/npc/T-Pose.fbx" id="2_model"]
+[ext_resource type="Animation" path="res://models/npc/walk.res" id="3_walk"]
+[ext_resource type="ShaderMaterial" path="res://materials/npc_body.tres" id="4_body"]
+[ext_resource type="ShaderMaterial" path="res://materials/npc_joints.tres" id="5_joints"]
+
+[sub_resource type="CapsuleShape3D" id="shape"]
+resource_local_to_scene = true
+radius = 0.32
+height = 1.75
+
+[sub_resource type="AnimationLibrary" id="animlib"]
+_data = {
+&"walk": ExtResource("3_walk")
+}
+
+[node name="NPC" type="CharacterBody3D" groups=["npc"]]
+script = ExtResource("1_script")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.875, 0)
+shape = SubResource("shape")
+
+[node name="Model" parent="." instance=ExtResource("2_model")]
+
+[node name="Alpha_Surface" parent="Model/Skeleton3D" index="0"]
+surface_material_override/0 = ExtResource("4_body")
+
+[node name="Alpha_Joints" parent="Model/Skeleton3D" index="1"]
+surface_material_override/0 = ExtResource("5_joints")
+
+[node name="AnimationPlayer" parent="Model" index="1"]
+libraries = {
+&"": SubResource("animlib")
+}
+
+[node name="NavAgent" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
+target_desired_distance = 0.7
+radius = 0.32
+height = 1.75
+# 每帧都要位置：给得慢一点 NPC 会在拐角抄近路撞墙
+path_max_distance = 2.0
+debug_enabled = false

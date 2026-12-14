@@ -56,7 +56,15 @@ func shoot() -> void:
 	var hit := get_world_3d().direct_space_state.intersect_ray(q)
 	if hit.is_empty():
 		return
-	if hit.collider is RigidBody3D:
-		hit.collider.apply_impulse(forward * 8.0, hit.position - hit.collider.global_position)
-		hits += 1
-		hit_rigidbody.emit(hits)
+	var body: Object = hit.collider
+	if body is RigidBody3D:
+		body.apply_impulse(forward * 8.0, hit.position - body.global_position)
+	elif body.has_method(&"knockback"):
+		# NPC 是 CharacterBody3D，推不动，只能给一次位移冲量让它踉跄一下。
+		# 用 has_method 挡一下：打墙打树时 collider 是 StaticBody3D，硬 call 会报错。
+		body.call(&"knockback", forward, 3.0)
+	else:
+		# 打中墙面/树：不算命中，也不该有反馈
+		return
+	hits += 1
+	hit_rigidbody.emit(hits)
